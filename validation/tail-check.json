@@ -1,0 +1,7 @@
+{
+  "mean": 8,
+  "q_min": 81,
+  "geometric_tail_upper_bound": 9.063636556525295e-52,
+  "formula": "P(N=81)/(1-8/82)",
+  "note": "floating-point evaluation of geometric upper bound on the entire Poisson tail"
+}
