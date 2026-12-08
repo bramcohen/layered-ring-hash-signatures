@@ -136,3 +136,68 @@ only once every four levels (16-ary owner trees: a co-owner discloses 1 of 16 ch
 
 So the finite-memory route is closed for a binary ring with one chain per node. The prime
 ring with the lighter bound stays.
+
+# Third pass: the reduction and the machine layer (8 December 2026)
+
+From two more read-throughs at `69c7e71`. Note their `parents` of a site are its hash inputs.
+
+## The reduction
+
+- **Circuit.** The whole key is one circuit of hash "sites" (one hash call each) over secret
+  seeds; every site carries its position, layer, owner, depth, index and step in the hash
+  input. A wire's value is the hash answer reduced to its node class.
+- **Disclosure.** `Disclosed` (`SecDisclosed.lean:129`) is a closed-form predicate per site
+  kind over the signatures at that position, with monotonicity and upward closure proved.
+- **Per-query charge** (`probEvent_parentHit_le`, `SecProjO2Site.lean:703`): chance the
+  query's inputs equal the still-secret inputs, plus the chance its answer equals the honest
+  value. Undisclosed labels are independent uniforms.
+- **A two-input hash with one input disclosed and one secret is already supported**, provided
+  both the hidden input and the output are chain class: it is charged twice the chain mass,
+  the same as a chain step. That is the ring's situation at every node, so the ring needs
+  the chain size (one bit more than Merkle) for all of its node values and chain points, and
+  no all-or-none argument there.
+- **`BadHalfCasc`** exists only to keep "all or none" at the one Merkle-class two-input site
+  at the top of the leader's signature. The ring needs an analogue only where its top meets a
+  Merkle-class site.
+- **Game hops:** drop the signing rejection cap (2^-145); plant all secrets eagerly; replace
+  signing by emission of planted values with only message-hash queries ("detached"); bound
+  ordinary queries by the per-site charge and project message-hash queries to the generic
+  game; close. The few-time signature enters through the seed and site types, `Disclosed`,
+  the extraction lemma, the per-site bill and its `covered`.
+- **Extraction** (`bgsVerifyFtsM_backward`, `SecExtractBgs.lean:824`): from an accepting run
+  in which every matching query has honest, disclosed inputs, conclude the signature's values
+  are the canonical ones and the digest is covered. Top-down induction; about 720 lines for
+  BGS, plus 1,168 for `Disclosed`.
+- **For the ring** (inference): `Disclosed` becomes a least fixed point (both child ends
+  disclosed implies the node and its chain are), `covered` is "every label the verifier
+  consumes is disclosed", and the coverage bound must be stated for that closure. This is the
+  same forward-computation model as `lean/RingCert/Model.lean`.
+- **Surviving positions:** a position is unusable if any of its four Winternitz grinds would
+  fail within the counter cap; all but 2^-13.6 of positions survive, independent of the
+  few-time signature.
+
+## The machine layer
+
+- **Images** are raw instruction-word and byte lists; no generator is in the repository, but
+  label tables and layout files show they were tool-generated. Keygen 442 instructions;
+  verify 1,606 plus 2,296 data bytes; sign 2,376 plus the same data. A = 22,288.
+- **Proof method:** a symbolic executor over basic blocks, sound by a theorem, each block
+  closed by kernel `rfl` (661 blocks); a continuation-style simulation relating each HASH
+  call to an oracle query; ordinary induction for loops. Shared routines are proved once.
+- **Obligations on the three images:** same output as the ideal program, same compression
+  count, at least as many hash calls, verification cycles at most C, termination under 2^36.
+  Completeness, budgets and security are then proved on the ideal programs alone.
+- **What a new few-time signature must replace:** `bgs_verify` (253 instructions, 3,074 proof
+  lines) and `bgs_build_owner` / `bgs_sign` (467 instructions, 7,772 lines); and probably the
+  digest decode, codeword unranking and signature packing (about 13,500 more lines). Outside
+  the machine layer: the scheme correctness, codes, extraction and count files for BGS, and
+  the coverage certificate (53,425 lines).
+- **Verification cycles:** the bound 562,400 = 200 * S is met with about 1.4% visible slack;
+  hashes take 299,780 cycles, decoding about 186,000. The compression limit is the one that
+  binds (less than one compression spare).
+- **Completeness** is a union bound over all 2^256 messages against one oracle; the salt loop
+  allows 2^26 trials and 16 rejections so the per-message terms survive that factor. The
+  few-time signature never fails.
+- **Termination:** signing is bounded by about 56.5e9 cycles of 2^36 = 68.7e9.
+- **Kernel cost** is dominated by the coverage replay files, not the machine layer (inference
+  from where the heartbeat limits and `decide +kernel` calls are).

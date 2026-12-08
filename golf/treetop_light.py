@@ -13,8 +13,10 @@ Compared with treetop_bound.py / ring_bound.py:
     "waive the depth rule for the rest of the block";
   * no formal counters and no block tables: one pass over the layers for each number of
     signatures q, with a small bookkeeping state
-        (stand-ins, a0, a1, a2, a3, h)
-    a0..a3: signatures that stopped acting in this block and one, two, three blocks back; h: signatures that took part in making a sibling computable from its children;
+        (stand-ins, ages, hold, f)
+    ages: layers since each recently active signature last acted (up to four kept exactly);
+    hold: further such signatures, charged the largest weight; f: what a
+    computed-from-children event left pending;
   * a sibling computable from its children (step C) is charged x^2 (x = chance some
     signature is at a given node) with a factor for deeper witnesses, frees its layer, puts
     one stand-in on the route from the next layer, and its two signatures go to h, where
@@ -74,46 +76,67 @@ def coverage_bound(m, k, i0, D, c, g, E, q, stats=None, tree_code=None):
     (same block size).  Chains in the tree cost almost nothing to build, there being few nodes."""
     tR = _tab(c, g, E)
     tT = _tab(tree_code[0], g, tree_code[1]) if tree_code else tR
-    jcap = max(J_CAP, q)
-    acap = max(A_CAP, q)                                  # counters cannot exceed the number of signatures
-    assert (k - i0) % g == 0 and (D + 1) % g == 0 and 2**k < m
-    tb, rb = (k - i0) // g, (D + 1) // g
+    assert (k - i0 + D + 1) % g == 0 and 2**k < m
+    nb = (k - i0 + D + 1) // g                             # blocks; the tree may end inside one
+    tb = (k - i0) // g                                    # blocks that lie wholly in the tree
+    rb = nb - tb
     p0 = 2.0**-i0
     a = 1.0 / (2 * m)
     G1 = RB.first_return_plain(m)
 
-    def wage(b):                                          # block age b, any coordinates
-        if b * g + (g - 1) < G1:
-            return 0.0
-        return RB.return_weight(m, max(G1, b * g - (g - 1)))
-    W1, W2, W3, W4 = wage(1), wage(2), wage(3), wage(4)
-    assert W1 == 0.0
-    G0 = RB.first_return(m)                               # for signatures up to four offsets away
-    WH = max(RB.return_weight(m, G) for G in range(G0, G0 + 40))
+    # Return weights by age in LAYERS since a signature last acted (Lemmas N and R): zero below
+    # G1, then the exact worst-case weight for each gap, until it settles at `wfloor`, from
+    # where the signature is counted with the unused ones.
+    wfloor = max(RB.return_weight(m, G) for G in range(G1 + 4, G1 + 60))
+    WIN = G1 + 3
+    wl = [0.0] * (WIN + 1)
+    for age in range(G1, WIN + 1):
+        wl[age] = RB.return_weight(m, age)
+    if os.environ.get('DIAG_W'):                          # diagnostics only, not a bound
+        wl = [0.0] * G1 + [float(os.environ['DIAG_W'])] * (WIN + 1 - G1)
+    wret = max(wl)
+    C_AGE = 3                                             # a signature of a computed-from-children event is
+                                                          # aged as if it had acted two layers earlier
 
     def wfresh(i):
-        return max(m * ceil(2**i / m) / 2**i / (1 - p0), W4)
+        if os.environ.get('DIAG_F'):                      # diagnostics only: unused signatures weigh this
+            return float(os.environ['DIAG_F'])
+        return max(m * ceil(2**i / m) / 2**i / ((1 - p0) if i0 else 1.0), wfloor)
 
     clamp = [0.0]
     dropped = [0.0]
 
     def add(dst, key, vec):
-        j, a0, a1, a2, a3, f = key[:6]
-        if j > jcap or a0 > acap or a1 > acap + 2:
-            clamp[0] += float(vec.sum())
-            key = (min(j, jcap), min(a0, acap), min(a1, acap + 2), a2, a3, f) + tuple(key[6:])
         if key in dst:
             dst[key] += vec
         else:
             dst[key] = vec.copy()
 
+    R_EXACT = int(os.environ.get('R_EXACT', '4'))        # signatures whose ages are kept exactly
+
+    def step_ages(ages, hold, pend):
+        """One layer on.  ages: sorted ages of up to R_EXACT signatures.  hold = (count, layers
+        left): further signatures, charged the largest return weight until their window is
+        over (the oldest are moved there, which costs least)."""
+        new = sorted([x + 1 for x in ages if x + 1 <= WIN] + list(pend))
+        hc, ht = hold
+        ht = max(ht - 1, 0)
+        if ht == 0:
+            hc = 0
+        while len(new) > R_EXACT:
+            old = new.pop()                               # the oldest
+            hc += 1
+            ht = max(ht, WIN - old + 1)
+        return tuple(new), (hc, ht)
+
     # Start.  n0 signatures share the target's first i0 bits: two tracked, the rest stand-ins.
+    # State key: (stand-ins, ages of the signatures that stopped acting within WIN layers, f).
     t = tT if tb else tR
     pop = {}
     for n0 in range(1, q + 1):
         w = comb(q, n0) * p0**n0 * (1 - p0)**(q - n0)
         v = np.zeros(t.S); v[t.X.start[min(n0, 2)]] = w
-        add(pop, (max(n0 - 2, 0), 0, 0, 0, 0, 0), v)
+        add(pop, (max(n0 - 2, 0), (), (0, 0), 0), v)
 
     total = 0.0
     for b in range(tb + rb):
@@ -125,51 +148,53 @@ def coverage_bound(m, k, i0, D, c, g, E, q, stats=None, tree_code=None):
         for u in range(g):
             layer = i0 + b * g + u                        # the step from this layer to the next
             if last_block and u == g - 1:                 # the bottom secret
-                for (j, a0, a1, a2, a3, f), vec in pop.items():
+                for (j, ages, hold, f), vec in pop.items():
                     total += float(vec.sum()) if (j or f == 1) else float(vec @ t.Bot)
                 pop = {}
                 break
-            outside = ring                                # helpers and joiners exist only in the ring
-            c_ok = (ring or layer == k - 1) and not (last_block and u == g - 2) and not os.environ.get('NOC')
+            outside = layer >= k                          # helpers and joiners exist only in the ring
+            c_ok = (layer >= k - 1) and not (last_block and u == g - 2) and not os.environ.get('NOC')
             wf = max(wfresh(layer), wfresh(layer + 1)) if (outside or c_ok) else 0.0
+            wcap = max(wret, wf)                          # no signature weighs more than this
             nxt = {}
             for key, vec in pop.items():
-                j, a0, a1, a2, a3, f = key
+                j, ages, hold, f = key
                 # f: what a sibling computed from its children at the previous layer left
                 # behind.  1: this layer is free.  2: one of its signatures steps onto the
                 # route after this layer.  (The one next to the route is beside the sibling
                 # with chance 1/2, and then frees it or reveals it; it steps onto the route
                 # with chance 1/4; the other one is out of reach.)
-                F0 = q - j - a0 - a1 - a2 - a3
+                wsum = sum(wl[x] for x in ages) + hold[0] * wret
+                F0 = q - j - len(ages) - hold[0]
                 off = np.maximum(q - nof - j, 0.0)        # signatures off the route, per state
-                wcap = max(W2, W3, wf)                    # no signature weighs more than this
-                pool = np.minimum(np.maximum(F0 - nof, 0.0) * wf + a2 * W2 + a3 * W3, off * wcap)
+                pool = np.minimum(np.maximum(F0 - nof, 0.0) * wf + wsum, off * wcap)
                 ev = pool * a
                 x = pool / m
                 s_ = 2 * x / (1 - 4 * x)
                 pc = (x + s_ * s_)**2 * (off >= 2)        # needs two different signatures
-                mid = {}                                  # after the coverage decision
+                mid = {}                                  # key: (stand-ins, new ages for the next layer, f, need)
                 for l in range(3):
+                    lv = (1,) * l                         # tracked signatures that leave here
                     if f == 1:
-                        add(mid, (j, a0 + l, a1, a2, a3, 0, 0), vec @ t.allm[u][l])
+                        add(mid, (j, lv, 0, 0), vec @ t.allm[u][l])
                         continue
-                    add(mid, (j, a0 + l, a1, a2, a3, f, 0), vec @ t.cov[u][l])
+                    add(mid, (j, lv, f, 0), vec @ t.cov[u][l])
                     if c_ok:                              # computable from its children
                         yc = (vec * pc) @ t.unc[u][l]
                         if f == 0:
-                            add(mid, (j, a0 + l, a1 + 2, a2, a3, 1, 0), 0.5 * yc)
-                            add(mid, (j, a0 + l, a1 + 1, a2, a3, 2, 0), 0.25 * yc)
-                            add(mid, (j, a0 + l, a1 + 2, a2, a3, 0, 0), 0.25 * yc)
+                            add(mid, (j, lv + (C_AGE, C_AGE), 1, 0), 0.5 * yc)
+                            add(mid, (j, lv + (C_AGE,), 2, 0), 0.25 * yc)
+                            add(mid, (j, lv + (C_AGE, C_AGE), 0, 0), 0.25 * yc)
                         else:                             # a second one on top of a pending joiner: be generous
-                            add(mid, (j + 2, a0 + l, a1, a2, a3, 1, 0), yc)
+                            add(mid, (j + 2, lv, 1, 0), yc)
                     if outside and not os.environ.get('NOSTRAY'):
-                        add(mid, (j, a0 + l + 1, a1, a2, a3, f, 0), (vec * ev) @ t.stray[u][l])
+                        add(mid, (j, lv + (1,), f, 0), (vec * ev) @ t.stray[u][l])
                     if j:                                 # stand-ins: decided when they are thinned
                         for e in range(c + 1):
                             y = vec @ t.uncE[u][e][l]
                             if y.any():
-                                add(mid, (j, a0 + l, a1, a2, a3, f, e + 1), y)
-                for (jj, b0, b1, b2, b3, ff, need), y in mid.items():
+                                add(mid, (j, lv, f, e + 1), y)
+                for (jj, pend, ff, need), y in mid.items():
                     for kk in range(jj + 1):              # stand-ins: kk stay
                         w = comb(jj, kk) / 2.0**jj
                         if need and kk == jj:             # none left: one of them must be deep enough
@@ -177,19 +202,19 @@ def coverage_bound(m, k, i0, D, c, g, E, q, stats=None, tree_code=None):
                         z = y * w
                         forced = 1 if (ff == 2 and f == 2) else 0     # the pending signature arrives now
                         nf = 0 if forced else ff
-                        key2 = (kk, b0 + (jj - kk), b1, b2, b3, nf)
+                        pend2 = pend + (1,) * (jj - kk)
+                        nages, nhold = step_ages(ages, hold, pend2)
                         if not outside and not forced:
-                            add(nxt, key2, z)
+                            add(nxt, (kk, nages, nhold, nf), z)
                             continue
-                        F1 = q - key2[0] - key2[1] - b1 - b2 - b3
-                        off2 = np.maximum(q - nof - key2[0], 0.0)
-                        ev2 = np.minimum(np.maximum(F1 - nof, 0.0) * wf + b2 * W2 + b3 * W3,
-                                         off2 * max(W2, W3, wf)) * a
+                        F1 = q - kk - len(ages) - hold[0] - len(pend2)
+                        off2 = np.maximum(q - nof - kk, 0.0)
+                        ev2 = np.minimum(np.maximum(F1 - nof, 0.0) * wf + wsum, off2 * wcap) * a
                         for nj in ((0, 1, 2, 3) if (outside and not os.environ.get('NOJOIN')) else (0,)):
                             zz = z if nj == 0 else z * ev2**nj / factorial(nj) * (np.exp(ev2) if nj == 3 else 1.0) * (off2 >= nj)
                             tot = nj + forced
                             if tot == 0:
-                                add(nxt, key2, zz)
+                                add(nxt, (kk, nages, nhold, nf), zz)
                                 continue
                             for n in range(3):
                                 part = zz * isn[n]
@@ -200,15 +225,15 @@ def coverage_bound(m, k, i0, D, c, g, E, q, stats=None, tree_code=None):
                                     part = part @ t.J[u]
                                 elif tr == 2:
                                     part = part @ t.JJ[u]
-                                add(nxt, (key2[0] + tot - tr,) + key2[1:], part)
+                                add(nxt, (kk + tot - tr, nages, nhold, nf), part)
             pop = nxt
             if PRUNE and pop:
                 top = max(float(v.sum()) for v in pop.values())
                 for kk_ in [kk_ for kk_, v in pop.items() if float(v.sum()) < PRUNE * top]:
                     dropped[0] += float(pop.pop(kk_).sum())
-        if pop:                                           # block boundary: ages move on
+        if pop:                                           # block boundary
             aged = {}
-            for (j, a0, a1, a2, a3, f), vec in pop.items():
+            for (j, ages, hold, f), vec in pop.items():
                 # A new block starts a new codeword, so a stand-in can be tracked again from
                 # here: move stand-ins into free tracked places.  (All mass sits on the start
                 # states at a block boundary.)
@@ -218,7 +243,7 @@ def coverage_bound(m, k, i0, D, c, g, E, q, stats=None, tree_code=None):
                     if not w:
                         continue
                     up = min(j, 2 - n)
-                    key = (j - up, 0, min(a0, acap), min(a1, acap), a2, f)
+                    key = (j - up, ages, hold, f)
                     if key not in aged:
                         aged[key] = np.zeros(tn.S)
                     aged[key][tn.X.start[n + up]] += w

@@ -1,0 +1,10 @@
+4 ring layers (2 blocks), 35.9 bits of targets
+   q=  2  mean N      39.90  rho    2127.3 = 2^11.05  (quarters 2^10.63..2^11.48)  largest N 415019   (6s)
+   q=  4  mean N     252.27  rho     380.3 = 2^8.57  (quarters 2^8.17..2^8.81)  largest N 687511   (12s)
+   q=  8  mean N    1638.56  rho      96.6 = 2^6.59  (quarters 2^6.47..2^6.76)  largest N 2707433   (23s)
+   q= 16  mean N   10535.20  rho      20.3 = 2^4.34  (quarters 2^4.28..2^4.40)  largest N 2933964   (36s)
+9 ring layers (3 blocks), 51.9 bits of targets
+   q=  2  mean N     162.36  rho   63371.8 = 2^15.95  (quarters 2^14.05..2^16.30)  largest N 30117835   (27s)
+   q=  4  mean N    1577.70  rho   15923.2 = 2^13.96  (quarters 2^13.14..2^14.77)  largest N 146786642   (53s)
+   q=  8  mean N   14557.24  rho    2595.8 = 2^11.34  (quarters 2^10.29..2^11.90)  largest N 423877756   (105s)
+   q= 16  mean N  143959.37  rho     420.0 = 2^8.71  (quarters 2^8.55..2^8.98)  largest N 627151903   (130s)

@@ -1,5 +1,10 @@
 # RingCert
 
+**See `PROOF_PLAN.md` for what is proved, what is planned and in what order.** The project is
+pinned to Lean 4.33.1 and Mathlib v4.33.1, the versions the shrincspl.us competition uses.
+`RingCert/TreeTop.lean` and `RingCert/TreeTopModel.lean` are the tree-top ring (positions and
+the forward-computation model); the two files described below are the plain ring.
+
 Lean 4 (Mathlib) statements and proofs for the coverage bound of the layered-ring few-time
 signature. See `BOUND.md` in the analysis repository for how they fit together and for what
 is not yet proved.

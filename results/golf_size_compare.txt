@@ -1,0 +1,11 @@
+leader: model size 2810 (actual 2810); verify 2304 (actual 2304); sign 3743146 (actual about 3,743,147); keygen 394446 (actual 394,445)
+leader BGS: 2810 bytes (22479.7 bits)  radix 140  salt 96  layers ((22, 43, 404, 51569), (22, 43, 404, 51569), (20, 65, 527, 52879), (22, 43, 404, 51569))
+     verify 2304/2304  sign 3,743,146/3,743,496  coverage 0.084 + node 0.914 units  load 5.56
+ring 50 values, 6/5/12, lighter bound (curve to 24 signatures): 2809 bytes (22466.2 bits)  gate 1/120,000  radix 207  salt 104  layers ((22, 44, 409, 51569), (22, 44, 409, 51569), (20, 65, 558, 51569), (22, 43, 435, 52015))
+     verify 2304/2304  sign 3,740,051/3,743,496  coverage 0.378 + node 0.618 units  load 5.56
+ring 50 values, 7/5/14, lighter bound (curve to 24 signatures): 2811 bytes (22485.6 bits)  gate 1/186,600  radix 140  salt 104  layers ((22, 43, 420, 41285), (22, 43, 420, 41285), (21, 52, 480, 41285), (22, 43, 420, 41285))
+     verify 2295/2305  sign 3,733,930/3,743,496  coverage 0.085 + node 0.914 units  load 5.56
+ring 50 values, 6/5/12, if the bound equalled the best estimate of the truth (+1.5 bits) (curve to 24 signatures): 2796 bytes (22367.1 bits)  gate 1/150,000  radix 145  salt 104  layers ((22, 43, 422, 41285), (22, 43, 422, 41285), (20, 65, 531, 51569), (22, 43, 422, 41285))
+     verify 2290/2293  sign 3,711,597/3,743,496  coverage 0.112 + node 0.883 units  load 5.56
+ring 50 values, 7/5/14, if the bound equalled the best estimate of the truth (+1.5 bits) (curve to 24 signatures): 2795 bytes (22352.6 bits)  gate 1/93,300  radix 139  salt 100  layers ((22, 43, 403, 52015), (22, 43, 403, 52015), (20, 65, 528, 52015), (22, 43, 403, 52015))
+     verify 2292/2292  sign 3,728,365/3,743,496  coverage 0.074 + node 0.921 units  load 5.56

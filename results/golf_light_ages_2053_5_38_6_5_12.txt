@@ -1,0 +1,4 @@
+m=2053 tree depth 11 plain 5 ring layers 38 c=6 g=5 E=12, light bound
+   q=  2  bound  124.47   clamped 2^-inf, dropped 2^-62.0   (58s)
+   q=  4  bound  119.56   clamped 2^-inf, dropped 2^-55.4   (383s)
+   q=  6  bound  116.32   clamped 2^-inf, dropped 2^-45.8   (667s)

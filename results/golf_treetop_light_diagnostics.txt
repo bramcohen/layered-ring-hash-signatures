@@ -1,0 +1,17 @@
+Diagnostics on the lighter bound, 1693 / 5 plain / 39 ring layers / 6-5-12 (NOT bounds: weights overridden)
+== return weights 1
+   q=  4  bound  119.15   cl
+   q=  8  bound  112.93   cl
+   q= 12  bound  108.65   cl
+== unused-signature weights 1
+   q=  4  bound  118.41   cl
+   q=  8  bound  112.23   cl
+   q= 12  bound  108.06   cl
+== both 1
+   q=  4  bound  119.30   cl
+   q=  8  bound  113.25   cl
+   q= 12  bound  109.09   cl
+== returns forbidden
+   q=  4  bound  119.76   cl
+   q=  8  bound  113.84   cl
+   q= 12  bound  109.71   cl
