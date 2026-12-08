@@ -47,6 +47,29 @@ distribution (first-moment route, see `golf/LEADER2.md`).
 | `layer_cases` | a layer of the target is covered by a signature with the same sibling and at least its depth, or by the sibling's value being computable |
 | `covered_self` | a signature covers itself |
 
+`RingCert/TreeTopExplain.lean` (coverage by positions and depths)
+
+| Theorem | Statement |
+| --- | --- |
+| `comp_iff` | a node's value is known iff it is computable in the sense of `Comp`, a definition by recursion on the layer that mentions only where signatures stand and what they disclose |
+| `covered_iff` | a target is covered iff a signature ends on its bottom node at least as deep, and at every layer a signature has the same sibling at least as deep or the sibling is computable |
+| `same_sibling_cases` | a signature discloses the target's sibling chain iff it is on the target's node taking the same step, or beside it taking the other step |
+| `on_sibling_cases` | a signature stands on the target's sibling iff it is on the target's node taking the other step, or beside it taking the same step |
+| `not_beside_tree`, `same_sibling_tree_iff`, `on_sibling_tree_iff` | while `2^(i+1) <= m` nobody is beside the route, so only signatures on the target's own node matter |
+| `pre_flip`, `same_sibling_iff`, `on_sibling_iff` | the same conditions as congruences between prefixes |
+
+`RingCert/TreeTopReturn.lean` (Lemmas N and R for prefixes)
+
+| Theorem | Statement |
+| --- | --- |
+| `delta_succ` | the prefix difference doubles each layer and changes by the difference of the two bits |
+| `onroute_iff_delta`, `beside_iff_delta` | on the target's node iff `m` divides `delta`; beside it iff `m` divides `2 delta -/+ 1` |
+| `delta_after_leave` | `n` layers after taking a different branch, `delta = 2^n delta_j + E` with `1 <= |E| <= 2^n - 1` |
+| `no_return_after_leave` | a signature that leaves the route is not on it `n` layers later while `2^n <= m` |
+| `no_beside_after_leave` | nor beside it while `2^(n+1) <= m` |
+| `pre_add` | the prefix splits into past and continuation |
+| `card_at_node_le` | of the `2^L` continuations of a signature at most `ceil(2^L / m)` put it at any given node `L` layers later, whatever the target does |
+
 `RingCert/Basic.lean`, `RingCert/Model.lean` (from the plain ring, still used)
 
 `pattern_eq_of_le_of_sum_eq` (fixed-sum rule), `no_early_return`, `no_early_return_zmod`
@@ -54,24 +77,13 @@ distribution (first-moment route, see `golf/LEADER2.md`).
 
 ## To do, in order
 
-1. **Explanations.** Define, by recursion on the layer, what it means for a node to be
-   *touched* and *computable* in terms of where signatures stand (not in terms of `Known`):
-   a node is computable iff a signature passes through it, or it is disclosed outright, or
-   both children are touched; a child is touched iff it is computable or a signature
-   discloses a point of its chain. Prove `Known (chain L w 0)` iff computable. This turns
-   `Covered` into a statement about positions and depths only. `node_cases`, `layer_cases`
-   and `path_node_known` are the two directions' main steps.
-2. **Who can touch what.** Translate "has the same sibling" and "stands on the sibling" into
-   prefix arithmetic with `same_node_iff`: on the route taking the same step; at the other
-   parent moving away (reveals) or onto it (frees). In the tree only the first exists
-   (`same_sibling_tree`, `on_sibling_tree` are that case).
-3. **Lemma N in prefix form.** After its last action a signature's prefix differs from the
-   target's by a known small amount; restate `no_early_return` with `same_node_iff` so that
-   "cannot act again for `G1` layers" is a statement about `pre`.
-4. **Lemma R, counting form.** From `card_modEq_le`: given a signature's bits up to its last
-   action, at most `ceil(2^L / m)` of its `2^L` continuations put it at a given node `L`
-   layers later, for every choice of the target's bits. Needs the bijection between `L` free
-   bits and an interval of prefixes.
+Items 1 to 4 of the first version of this plan (coverage in terms of positions, who can touch
+what, Lemma N in prefix form, Lemma R in counting form) are done; see the tables above. One
+gap remains in item 3: `no_return_after_leave` and `no_beside_after_leave` cover a signature
+that left the route. The same statements are needed for a signature that acted from beside the
+route (it helped, or stepped towards the route and missed) and for the signatures of a
+computed-from-children event; `delta_after_leave` generalises with a different starting value.
+
 5. **Probability space.** Uniform signatures as `(bits, depths)` with depths a uniform
    fixed-sum codeword per block; the target likewise; coverage probability as a count.
 6. **The on-route process is exact.** Signatures that share the target's prefix follow it with

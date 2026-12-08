@@ -16,3 +16,17 @@ open RingCert RingCert.TreeTop
 #print axioms sec_normal
 #print axioms node_cases
 #print axioms layer_cases
+#print axioms comp_iff
+#print axioms covered_iff
+#print axioms same_sibling_cases
+#print axioms on_sibling_cases
+#print axioms not_beside_tree
+#print axioms same_sibling_tree_iff
+#print axioms on_sibling_tree_iff
+#print axioms onroute_iff_delta
+#print axioms beside_iff_delta
+#print axioms delta_after_leave
+#print axioms no_return_after_leave
+#print axioms no_beside_after_leave
+#print axioms pre_add
+#print axioms card_at_node_le
