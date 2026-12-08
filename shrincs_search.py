@@ -307,7 +307,7 @@ def main(fixed_tree=None):
                         break
                     s, g, v = hypertree(h, d, w, zc)
                     if g > budget:
-                        break
+                        continue  # omitting another chain can lower the tree build cost
                     opt = (s, g, v, ('WOTS+C', h, d, w, zc))
                     ht['WC'].append(opt)
                     if zc == 0:

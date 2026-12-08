@@ -1,6 +1,7 @@
 import sys, time
 from math import log2
 import shrincs_search as S
+import shrincs_search2 as S2
 M = S.M
 # 1. SLH-DSA-128s at 2^64 (repo/security.sage reference case) -- temporarily switch budget
 S.Q_LOG2 = 64; S._PMF_CACHE.clear()
@@ -23,6 +24,12 @@ for (h, d, w) in [(45, 5, 16), (40, 4, 256), (44, 4, 32), (48, 6, 64), (40, 5, 1
     ref = M.hypertree_metrics(h, d, w, M.SWN[w])
     assert mine == (ref['size'], ref['sg'] - 7, ref['sv'] - 4), (mine, ref)
 print('hypertree zc=0 matches repo')
+# A shorter WOTS+C key can fit the signing budget after the full-length key misses it.
+budget = b['sg']
+shorter = S.hypertree(36, 4, 32, 1)
+assert shorter[1] <= budget < S.hypertree(36, 4, 32, 0)[1]
+_, wc = S2.ht_options(36, budget, fixed=(4, 32))
+assert shorter + (('WOTS+C', 36, 4, 32, 1, S.wotsc_target(32, 1)),) in wc
 # 5. FORS+C equivalence: repo W+C_F+C (h,d,k,a,w) vs mine WC0 + FORS(k-1,a,z=a)
 ref = M.scheme_metrics('W+C_F+C', 45, 5, 10, 13, 16, 240)
 hs, hg, hv = S.hypertree(45, 5, 16, 0)

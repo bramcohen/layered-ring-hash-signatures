@@ -60,6 +60,7 @@ def ht_options(h, budget, fixed=None):
             if g <= budget:
                 tw.append((s, g, v, ('WOTS-TW', h, d, w)))
             l1 = M.wots_len1(w)
+            # More zero chains can lower the build cost, even if no sum fits at the current zc.
             for zc in range(0, 9):
                 if zc >= l1 - 2:
                     break
@@ -67,16 +68,12 @@ def ht_options(h, budget, fixed=None):
                 top = (l1 - zc) * (w - 1)
                 if M.wots_pad_bits(w):
                     top -= 2**M.wots_pad_bits(w) - 1
-                any_ok = False
                 for i in range(0, 25):
                     s_t = mid + (top - mid) * i // 32
                     r = ht_wc(h, d, w, zc, s_t)
                     if r is None or r[1] > budget:
                         break
-                    any_ok = True
                     wc.append(r + (('WOTS+C', h, d, w, zc, s_t),))
-                if not any_ok:
-                    break
     return tw, wc
 
 
