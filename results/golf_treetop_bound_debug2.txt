@@ -1,0 +1,11 @@
+m=1693 tree depth 10 plain 5 ring layers 4 c=7 g=5 E=14
+   q=2: sampled 30.705 (+-0.025)   bound 30.672   count 30.611   bound/sampled probability 1.023   (57s)
+   q=4: sampled 27.902 (+-0.013)   bound 27.768   count 27.818   bound/sampled probability 1.097   (106s)
+   q=8: sampled 25.267 (+-0.010)   bound 24.897   count 25.206   bound/sampled probability 1.292   (139s)
+   q=16: sampled 22.565 (+-0.005)   bound 21.704   count 22.567   bound/sampled probability 1.816   (141s)
+   q=24: sampled 20.903 (+-0.004)   bound 19.627   count 21.007   bound/sampled probability 2.421   (163s)
+m=1693 tree depth 10 plain 5 ring layers 9 c=7 g=5 E=14
+   q=4: sampled 41.187 (+-0.134)   bound 40.931   count 41.022   bound/sampled probability 1.195   (133s)
+   q=8: sampled 38.123 (+-0.039)   bound 37.458   count 37.955   bound/sampled probability 1.586   (209s)
+   q=16: sampled 34.771 (+-0.017)   bound 33.475   count 34.683   bound/sampled probability 2.455   (264s)
+   q=24: sampled 32.616 (+-0.011)   bound 30.834   count 32.657   bound/sampled probability 3.439   (327s)

@@ -1,0 +1,2 @@
+0 halvings, 52 values (size 2840): best uniform 111.97 bits, need 112.904
+   m=1019 D=41 c=8 g=6 E=18 sign 387,219 verify 508: uniform 111.97 -> weighted 112.05 (+0.07)  phi=[1.0, 0.905, 0.844, 0.823, 0.814, 0.817, 0.849, 0.885, 1.0]  pattern entropy 14.38, uniform 14.40 (1393s)

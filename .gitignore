@@ -7,3 +7,6 @@ paper/*.aux
 paper/*.log
 paper/*.out
 .DS_Store
+bound_table_*.pkl
+.lake/
+golf/ring_scan_cache_*.pkl

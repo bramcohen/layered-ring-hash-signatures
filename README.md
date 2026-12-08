@@ -69,6 +69,9 @@ Core:
 - `compare.py`: exact BGS-CC coverage curve per bucket.
 - `final_nums.py`: recomputes the figures quoted in the paper for the chosen sets.
 - `mult.py`: the offset-multiplier measurements L and J.
+- `ring_bound.py`, `BOUND.md`, `lean/`: work towards a provable coverage bound. `BOUND.md`
+  says what the bound is, how it compares with the count, what is proved in Lean and what is
+  not. It is not a certificate yet.
 - `envelope.py`: a back-of-envelope estimate of the coverage, written independently of
   `ring_exact.py` as a sanity check. Per depth code it tabulates four block costs once; after
   that an estimate is a 2x2 matrix power. It is first order in q/m and drifts above the count

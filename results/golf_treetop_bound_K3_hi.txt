@@ -1,0 +1,14 @@
+m=1693 tree depth 10 plain 5 ring layers 39 c=7 g=5 E=14, 3 tracked
+   q= 13  bound  107.79   running average  116.74   (139s)
+   q= 14  bound  106.86   running average  115.96   (168s)
+   q= 15  bound  105.97   running average  115.61   (212s)
+   q= 16  bound  105.13   running average  115.44   (267s)
+   q= 17  bound  104.32   running average  115.35   (285s)
+   q= 18  bound  103.54   running average  115.31   (324s)
+   q= 19  bound  102.79   running average  115.29   (357s)
+   q= 20  bound  102.06   running average  115.28   (378s)
+   q= 21  bound  101.36   running average  115.28   (426s)
+   q= 22  bound  100.68   running average  115.28   (465s)
+   q= 23  bound  100.02   running average  115.28   (523s)
+   q= 24  bound   99.38   running average  115.28   (544s)
+average over q <= 24: 115.28 bits; keys with more signatures have probability 2^-31.0 and are not included

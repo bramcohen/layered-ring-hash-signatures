@@ -1,0 +1,10 @@
+mean load 5.28; the leader has 51 values, sign 573,214, verify 525, 112.9 bits (certified)
+tree-top ring, count with two tracked signatures plus one bit of margin (the count ran 0.1 to 0.6 bits optimistic against sampling on small tree-top instances)
+   51 values  115.57 bits  sign 422,040  verify 525  m=1123 tree depth 10 plain 7 ring layers 40 c=8 g=4 E=11   projected size about 2824 bytes
+   51 values  115.35 bits  sign 410,488  verify 525  m=1091 tree depth 10 plain 7 ring layers 40 c=8 g=4 E=11   projected size about 2824 bytes
+   52 values  116.92 bits  sign 432,147  verify 530  m=1123 tree depth 10 plain 7 ring layers 41 c=8 g=5 E=13   projected size about 2840 bytes
+   52 values  116.68 bits  sign 420,307  verify 530  m=1091 tree depth 10 plain 7 ring layers 41 c=8 g=5 E=13   projected size about 2840 bytes
+   52 values  116.58 bits  sign 384,312  verify 504  m=1123 tree depth 10 plain 7 ring layers 41 c=7 g=5 E=15   projected size about 2840 bytes
+   53 values  121.17 bits  sign 394,448  verify 533  m=1123 tree depth 10 plain 5 ring layers 42 c=7 g=4 E=12   projected size about 2856 bytes
+   53 values  121.11 bits  sign 394,448  verify 521  m=1123 tree depth 10 plain 5 ring layers 42 c=7 g=4 E=11   projected size about 2856 bytes
+   53 values  120.96 bits  sign 383,664  verify 533  m=1091 tree depth 10 plain 5 ring layers 42 c=7 g=4 E=12   projected size about 2856 bytes

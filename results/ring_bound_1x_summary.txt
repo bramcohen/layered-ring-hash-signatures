@@ -1,0 +1,31 @@
+1x set: m=1019, 44 layers, 6-step chains, blocks of 5, sum 12; h=37 (mean 8 signatures per key).
+Security in bits against a target after q signatures on the same bottom key.
+   q   bound (tightened)   bound (first version)   count (3 tracked)   no-return variant
+   1   145.94   145.94   145.93   145.94
+   2   129.77   129.47   129.50   131.45
+   3   125.25   124.56   126.11   128.35
+   4   122.61   121.83   123.58   125.97
+   5   120.55   119.68   121.50   123.96
+   6   118.76   117.81   119.71   122.18
+   7   117.16   116.19   118.13   120.58
+   8   115.69   114.70   116.70   119.11
+   9   114.33   113.33   115.40   117.75
+  10   113.07   112.06   114.20   116.49
+  11        -   110.87   113.08   115.30
+  12   110.53   109.75   112.03   114.17
+  13        -   108.70   111.04   113.11
+  14        -   107.69   110.10   112.09
+  15        -   106.72   109.21   111.01
+  16        -   105.78   108.36   109.96
+  17        -   104.88   107.55   108.89
+  18        -   103.99   106.77   107.79
+  19        -   103.12   106.02   106.66
+  20        -   102.25   105.30   105.51
+  21        -   101.38   104.60        -
+  22        -   100.49   103.93        -
+  23        -    99.59   103.28        -
+  24        -    98.67   102.64        -
+
+Keys with at most 24 signatures (each q uses the strongest bound available at any q' >= q):
+   tightened 110.52 bits,   first version 110.43 bits,   count 112.98 bits
+Keys with more than 24 signatures have probability 2^-19.7; the bound has not been computed for them.

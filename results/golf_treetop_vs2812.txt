@@ -1,0 +1,17 @@
+mean load 5.28; the leader has 51 values, sign 573,214, verify 525, 112.9 bits (certified)
+tree-top ring, count with two tracked signatures plus one bit of margin (the count ran 0.1 to 0.6 bits optimistic against sampling on small tree-top instances)
+   49 values  111.45 bits  sign 466,044  verify 424  m=1693 tree depth 10 plain 5 ring layers 38 c=6 g=4 E=10   projected size about 2792 bytes
+   49 values  111.28 bits  sign 466,044  verify 435  m=1693 tree depth 10 plain 5 ring layers 38 c=6 g=4 E=11   projected size about 2792 bytes
+   49 values  111.19 bits  sign 466,044  verify 413  m=1693 tree depth 10 plain 5 ring layers 38 c=6 g=4 E=9   projected size about 2792 bytes
+   50 values  113.86 bits  sign 477,895  verify 429  m=1693 tree depth 10 plain 5 ring layers 39 c=6 g=5 E=12   projected size about 2808 bytes
+   50 values  113.82 bits  sign 477,895  verify 438  m=1693 tree depth 10 plain 5 ring layers 39 c=6 g=5 E=13   projected size about 2808 bytes
+   50 values  113.59 bits  sign 477,895  verify 420  m=1693 tree depth 10 plain 5 ring layers 39 c=6 g=5 E=11   projected size about 2808 bytes
+   51 values  115.69 bits  sign 473,680  verify 475  m=1427 tree depth 10 plain 6 ring layers 40 c=7 g=5 E=12   projected size about 2824 bytes
+   51 values  115.59 bits  sign 489,426  verify 431  m=1693 tree depth 10 plain 6 ring layers 40 c=6 g=5 E=12   projected size about 2824 bytes
+   51 values  115.56 bits  sign 489,426  verify 440  m=1693 tree depth 10 plain 6 ring layers 40 c=6 g=5 E=13   projected size about 2824 bytes
+   52 values  117.76 bits  sign 484,328  verify 486  m=1427 tree depth 10 plain 7 ring layers 41 c=7 g=5 E=13   projected size about 2840 bytes
+   52 values  117.33 bits  sign 484,328  verify 477  m=1427 tree depth 10 plain 7 ring layers 41 c=7 g=5 E=12   projected size about 2840 bytes
+   52 values  117.27 bits  sign 500,637  verify 433  m=1693 tree depth 10 plain 7 ring layers 41 c=6 g=5 E=12   projected size about 2840 bytes
+   53 values  121.41 bits  sign 513,448  verify 462  m=1693 tree depth 10 plain 5 ring layers 42 c=6 g=4 E=10   projected size about 2856 bytes
+   53 values  121.31 bits  sign 496,896  verify 497  m=1427 tree depth 10 plain 5 ring layers 42 c=7 g=4 E=9   projected size about 2856 bytes
+   53 values  121.22 bits  sign 513,448  verify 474  m=1693 tree depth 10 plain 5 ring layers 42 c=6 g=4 E=11   projected size about 2856 bytes

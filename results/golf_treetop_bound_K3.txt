@@ -1,0 +1,9 @@
+m=1693 tree depth 10 plain 5 ring layers 39 c=7 g=5 E=14, 3 tracked
+   q=  1  bound  147.76   running average  152.97   (0s)
+   q=  2  bound  125.81   running average  129.63   (0s)
+   q=  3  bound  122.18   running average  125.11   (1s)
+   q=  4  bound  119.81   running average  122.20   (7s)
+   q=  5  bound  117.89   running average  120.05   (30s)
+   q=  6  bound  116.23   running average  118.39   (108s)
+   q=  7  bound  114.73   running average  117.09   (352s)
+   q=  8  bound  113.36   running average  116.08   (781s)

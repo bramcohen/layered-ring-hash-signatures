@@ -1,0 +1,19 @@
+189 depth codes x 21 widths, 60837 rings, 742s; count with 2 tracked (approximate, unproven)
+leader: 2824 bytes; its BGS has 51 values, sign 573,214, verify 525, 112.904 bits at mean load 5.28
+ring in its place, same hypertree otherwise; size counts 16 bytes per ring value and 15.9 per authentication node
+
+0 halvings: mean load 5.3, few-time signing budget 573,214
+   53 values, 115.70 bits, sign 572,233, verify 461  m=1693 D=41 c=7 g=6 E=17
+   projected signature: about 2856 bytes (+32 against the leader)
+
+1 halvings: mean load 10.6, few-time signing budget 1,040,446
+   53 values, 113.10 bits, sign 771,019, verify 509  m=2029 D=41 c=8 g=6 E=18
+   projected signature: about 2840 bytes (+16 against the leader)
+
+2 halvings: mean load 21.1, few-time signing budget 1,507,678
+   55 values, 113.30 bits, sign 807,541, verify 544  m=2029 D=43 c=8 g=4 E=13
+   projected signature: about 2856 bytes (+32 against the leader)
+
+3 halvings: mean load 42.2, few-time signing budget 1,741,294
+   56 values, 114.00 bits, sign 1,629,013, verify 545  m=4093 D=43 c=8 g=4 E=13
+   projected signature: about 2856 bytes (+32 against the leader)

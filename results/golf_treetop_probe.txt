@@ -1,0 +1,14 @@
+mean load 5.28; need 112.9 bits; the leader has 51 values, sign 573,214, verify 525
+m=1693 c=7 g=6 E=17 tree depth 10 plain 3 ring layers 40: 51 values, 119.87 bits, sign 567,930, verify 521
+m=1693 c=7 g=6 E=17 tree depth 10 plain 4 ring layers 41: 52 values, 121.22 bits, sign 581,378, verify 523
+m=1693 c=7 g=6 E=17 tree depth 10 plain 6 ring layers 37: 48 values, 109.50 bits, sign 526,626, verify 462
+m=2029 c=8 g=6 E=18 tree depth 10 plain 4 ring layers 35: 46 values, 108.24 bits, sign 668,585, verify 506
+m=2029 c=8 g=6 E=18 tree depth 10 plain 5 ring layers 36: 47 values, 109.90 bits, sign 686,622, verify 508
+m=2029 c=8 g=6 E=18 tree depth 10 plain 6 ring layers 37: 48 values, 111.64 bits, sign 704,435, verify 510
+m=1019 c=6 g=5 E=12 tree depth 9 plain 3 ring layers 43: 53 values, 119.80 bits, sign 318,407, verify 472
+m=1019 c=6 g=5 E=12 tree depth 9 plain 4 ring layers 39: 49 values, 109.12 bits, sign 289,795, verify 427
+m=1019 c=6 g=5 E=12 tree depth 9 plain 5 ring layers 40: 50 values, 110.68 bits, sign 296,768, verify 429
+m=1019 c=6 g=5 E=12 tree depth 9 plain 6 ring layers 41: 51 values, 112.30 bits, sign 303,581, verify 431
+m=1019 c=8 g=6 E=18 tree depth 9 plain 3 ring layers 41: 51 values, 117.16 bits, sign 390,739, verify 576
+m=1019 c=8 g=6 E=18 tree depth 9 plain 4 ring layers 42: 52 values, 118.45 bits, sign 399,798, verify 578
+m=1019 c=8 g=6 E=18 tree depth 9 plain 5 ring layers 43: 53 values, 119.98 bits, sign 408,745, verify 580

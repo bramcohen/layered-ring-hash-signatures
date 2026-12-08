@@ -1,0 +1,30 @@
+1x set: m=1019 D=44 c=6 g=5 E=12, h=37 (mean 8 signatures per key).  Security in bits against a target.
+   q    bound   no-return variant   count (3 tracked)
+   1   145.94   145.94   145.93   (6s)
+      running average over signatures per key (grid so far, step function): bound 0.00, no-return variant 0.00, count 0.00
+   2   129.47   131.45   129.50   (9s)
+      running average over signatures per key (grid so far, step function): bound 0.02, no-return variant 0.02, count  24    85.61   100.30   102.64   (3404s)
+6s)
+      running average over signatures per key (grid so far, step function): bound 0.06, no-return variant 0.06, count 0.06
+   4   121.83   125.97   123.58   (53s)
+      running average over signatures per key (grid so far, step function): bound 0.15, no-return variant 0.15, count 0.15
+   5   119.68   123.96   121.50   (84s)
+      running average over signatures per key (grid so far, step function): bound 0.31, no-return variant 0.31, count 0.31
+   6   117.81   122.18   119.71   (120s)
+      running average over signatures per key (grid so far, step function): bound 0.54, no-return variant 0.54, count 0.54
+   7   116.19   120.58   118.13   (158s)
+      running average over signatures per key (grid so far, step function): bound 0.87, no-return variant 0.87, count 0.87
+   8   114.70   119.11   116.70   (209s)
+      running average over signatures per key (grid so far, step function): bound 1.30, no-return variant 1.30, count 1.30
+   9   113.33   117.75   115.40   (278s)
+      running average over signatures per key (grid so far, step function): bound 1.82, no-return variant 1.82, count 1.82
+  10   112.06   116.49   114.20   (371s)
+      running average over signatures per key (grid so far, step function): bound 2.44, no-return variant 2.44, count 2.44
+  12   109.75   114.17   112.03   (564s)
+      running average over signatures per key (grid so far, step function): bound 3.97, no-return variant 3.97, count 3.97
+  14   107.69   112.09   110.10   (864s)
+      running average over signatures per key (grid so far, step function): bound 5.86, no-return variant 5.86, count 5.86
+  16   105.78   109.96   108.36   (1495s)
+      running average over signatures per key (grid so far, step function): bound 8.07, no-return variant 8.07, count 8.07
+  20   102.25   105.51   105.30   (3601s)
+      running average over signatures per key (grid so far, step function): bound 13.38, no-return variant 13.38, count 13.38

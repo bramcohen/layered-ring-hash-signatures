@@ -1,0 +1,3 @@
+2 blocks q=2: sampled 30.600 bits, one standard error 30.581..30.618  (12000000 samples, 110s)
+2 blocks q=4: sampled 27.697 bits, one standard error 27.687..27.708  (9000000 samples, 162s)
+2 blocks q=8: sampled 24.877 bits, one standard error 24.872..24.882  (6000000 samples, 210s)

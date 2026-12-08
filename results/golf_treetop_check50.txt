@@ -1,0 +1,30 @@
+Checks on the 50-value tree-top set (m=1693, tree depth 10, 5 plain, 39 ring layers, c=7 g=5 E=14)
+
+== count (golf/treetop_check50.py count)
+2 tracked: 2040 states, built in 1s
+   full size (39 ring layers), average at mean load 5.28: 115.94 bits
+   by q: 1: 147.75  2: 125.27  3: 122.61  4: 120.64  6: 117.61  8: 115.24  12: 111.53  16: 108.61  24: 104.07  32: 100.54
+   4 ring layers: 2: 30.61  4: 27.98  8: 25.62  12: 24.27  16: 23.31  24: 21.98
+   9 ring layers: 4: 41.22  8: 38.42  16: 35.50  24: 33.70
+3 tracked: 12240 states, built in 56s
+   full size (39 ring layers), average at mean load 5.28: 115.05 bits
+   by q: 1: 147.75  2: 125.27  3: 122.42  4: 120.30  6: 117.04  8: 114.49  12: 110.51  16: 107.39  24: 102.55  32: 98.80
+   4 ring layers: 2: 30.61  4: 27.82  8: 25.21  12: 23.67  16: 22.57  24: 21.01
+   9 ring layers: 4: 41.02  8: 37.96  16: 34.68  24: 32.66
+
+== exact sampling on shortened rings (golf/treetop_check50.py sample)
+4 ring layers (2 blocks)
+   q=  2  sampled 30.57 (quarters 30.42..30.78)   (5s)
+   q=  4  sampled 27.75 (quarters 27.66..27.96)   (10s)
+   q=  8  sampled 24.89 (quarters 24.81..24.98)   (19s)
+   q= 12  sampled 23.13 (quarters 23.11..23.16)   (23s)
+   q= 16  sampled 21.84 (quarters 21.81..21.86)   (30s)
+   q= 24  sampled 19.97 (quarters 19.97..19.98)   (31s)
+9 ring layers (3 blocks)
+   q=  4  sampled 40.98 (quarters 40.66..41.23)   (45s)
+   q=  8  sampled 37.76 (quarters 37.58..37.87)   (86s)
+   q= 16  sampled 34.00 (quarters 33.86..34.10)   (114s)
+   q= 24  sampled 31.64 (quarters 31.61..31.68)   (138s)
+
+== full-size average after subtracting the larger of the two sampled gaps at each q from the three-tracked count
+   114.66 bits (115.05 uncorrected; 114.19 with twice the gap); the leader's certified figure is 112.90
