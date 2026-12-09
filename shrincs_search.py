@@ -20,7 +20,7 @@ BGS-CC sets are taken as the repository's search stored them, with its cover bit
 import csv
 import os
 import sys
-from math import ceil, comb, exp, expm1, lgamma, log, log1p, log2, sqrt
+from math import ceil, comb, exp, expm1, fsum, lgamma, log, log1p, log2, sqrt
 
 import numpy as np
 
@@ -64,9 +64,10 @@ BIP = dict(h=45, d=5, k=10, a=13, w=16)
 def _log_pmf(h, r):
     """ln Pr[Bin(2^40, 2^-h) = r]."""
     q = 2**Q_LOG2
-    lc = sum(log(q - i) for i in range(r)) - lgamma(r + 1) if r < 4000 else \
-        lgamma(q + 1) - lgamma(r + 1) - lgamma(q - r + 1)
-    return lc - h * r * LN2 + (q - r) * log1p(-2.0**-h)
+    # Factor q**r out of the binomial coefficient before taking logs.
+    # Subtracting two lgamma values near lgamma(2**40) loses precision.
+    log_product = fsum(log1p(-i / q) for i in range(r))
+    return log_product + (Q_LOG2 - h) * r * LN2 - lgamma(r + 1) + (q - r) * log1p(-2.0**-h)
 
 
 _PMF_CACHE = {}
@@ -78,7 +79,15 @@ def pmf_rows(h):
         lam = 2.0**(Q_LOG2 - h)
         lo = max(1, int(lam - 30 * sqrt(lam + 1) - 30))
         hi = int(lam + 30 * sqrt(lam + 1) + 30)
-        _PMF_CACHE[h] = [(r, _log_pmf(h, r)) for r in range(lo, hi + 1)]
+        q = 2**Q_LOG2
+        log_no_hit = log1p(-2.0**-h)
+        lp = _log_pmf(h, lo)
+        rows = [(lo, lp)]
+        # The exact adjacent probability ratio is (q-r)*p/((r+1)*(1-p)).
+        for r in range(lo, hi):
+            lp += log(lam / (r + 1)) + log1p(-r / q) - log_no_hit
+            rows.append((r + 1, lp))
+        _PMF_CACHE[h] = rows
     return _PMF_CACHE[h]
 
 

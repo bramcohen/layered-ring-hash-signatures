@@ -1,5 +1,5 @@
 import sys, time
-from math import log2
+from math import exp, fsum, log2
 import shrincs_search as S
 import shrincs_search2 as S2
 M = S.M
@@ -10,6 +10,14 @@ print('128s security bits @2^64:', round(S.cover_bits(63, lambda r: S.ln_cov_for
 t = 14 * 2**12
 print('PORS+FP 128s coarse bits:', round(S.cover_bits(63, lambda r: S.ln_cov_pors(r, 14, t)), 2))
 S.Q_LOG2 = 40; S._PMF_CACHE.clear()
+# Check the h=28 binomial window across the old r=4000 arithmetic switch.
+# Reference values use an exact integer binomial coefficient and 75-digit Decimal.
+pmf = dict(S.pmf_rows(28))
+for r, expected in [(3999, -6.223594246402307), (4000, -6.199877719696770),
+                    (4096, -5.077841959753742)]:
+    assert abs(pmf[r] - expected) < 1e-9, (r, pmf[r], expected)
+assert abs(fsum(exp(lp) for lp in pmf.values()) - 1) < 1e-9
+
 # 2. BIP baseline
 b = M.spx_metrics(45, 5, 10, 13, 16)
 print('BIP', b, 'bits', round(S.cover_bits(45, lambda r: S.ln_cov_fors(r, 10, 13)), 3))
